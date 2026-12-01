@@ -123,7 +123,8 @@ button{font:inherit;color:inherit}
 .faces .av:first-child{margin-left:0}
 
 /* ---------- Tiles ---------- */
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media (max-width:640px){.grid{grid-template-columns:1fr}}
 .tile{
   background:linear-gradient(180deg,var(--tile2),var(--tile));
   border:2px solid var(--line);border-radius:18px;padding:14px;
@@ -295,7 +296,7 @@ button{font:inherit;color:inherit}
     </div>
     <div class="brand">
       <div class="t1">TORNEO <em>δ</em></div>
-      <div class="t2">NOVIEMBRE 2026</div>
+      <div class="t2">DICIEMBRE 2026</div>
     </div>
     <div class="live off" id="live"><i></i><span>EN VIVO</span></div>
     <button class="mute" id="mute" type="button" aria-pressed="false" aria-label="Silenciar sonidos" title="Silenciar"></button>
@@ -685,14 +686,12 @@ window.FX = (() => {
 
 <script>
 (() => {
-  const SPECIAL = {short:'SPECIAL EVENT BS AS · 14/11 – 15/11', full:'Special Event Bs As · 14/11 – 15/11'};
-  const LAIC = {short:'LAIC · 20/11 – 22/11', full:'LAIC · Latin American International Championship · 20/11 – 22/11'};
+  // Fechas que coinciden con un evento: agregar como 4º dato {short, full} y sale el aviso titilante.
   const DATES = [
-    ['2026-11-01','DOM',1],
-    ['2026-11-07','SÁB',7],['2026-11-08','DOM',8],
-    ['2026-11-14','SÁB',14,SPECIAL],['2026-11-15','DOM',15,SPECIAL],
-    ['2026-11-21','SÁB',21,LAIC],['2026-11-22','DOM',22,LAIC],
-    ['2026-11-28','SÁB',28],['2026-11-29','DOM',29],
+    ['2026-12-05','SÁB',5],['2026-12-06','DOM',6],
+    ['2026-12-12','SÁB',12],['2026-12-13','DOM',13],
+    ['2026-12-19','SÁB',19],['2026-12-20','DOM',20],
+    ['2026-12-26','SÁB',26],['2026-12-27','DOM',27],
   ].map(([id,d,n,ev]) => ({id,d,n,ev}));
   const OPTS = [
     {v:'yes',  sym:'✓', label:'Puedo'},
@@ -700,10 +699,10 @@ window.FX = (() => {
     {v:'no',   sym:'✕', label:'No puedo'},
   ];
   const SAMPLE = {
-    s1:{nick:'Ash',  votes:{'2026-11-01':'yes','2026-11-07':'maybe','2026-11-08':'yes','2026-11-21':'no','2026-11-28':'yes','2026-11-29':'yes'}},
-    s2:{nick:'Misty',votes:{'2026-11-01':'yes','2026-11-07':'no','2026-11-08':'maybe','2026-11-14':'yes','2026-11-28':'yes','2026-11-29':'maybe'}},
-    s3:{nick:'Brock',votes:{'2026-11-01':'maybe','2026-11-08':'yes','2026-11-14':'yes','2026-11-22':'no','2026-11-28':'yes','2026-11-29':'no'}},
-    s4:{nick:'Gary', votes:{'2026-11-07':'yes','2026-11-08':'yes','2026-11-21':'maybe','2026-11-28':'maybe','2026-11-29':'yes'}},
+    s1:{nick:'Ash',  votes:{'2026-12-05':'yes','2026-12-06':'maybe','2026-12-12':'yes','2026-12-19':'no','2026-12-26':'yes','2026-12-27':'yes'}},
+    s2:{nick:'Misty',votes:{'2026-12-05':'yes','2026-12-06':'no','2026-12-12':'maybe','2026-12-13':'yes','2026-12-26':'yes','2026-12-27':'maybe'}},
+    s3:{nick:'Brock',votes:{'2026-12-05':'maybe','2026-12-12':'yes','2026-12-13':'yes','2026-12-20':'no','2026-12-26':'yes','2026-12-27':'no'}},
+    s4:{nick:'Gary', votes:{'2026-12-06':'yes','2026-12-12':'yes','2026-12-19':'maybe','2026-12-26':'maybe','2026-12-27':'yes'}},
   };
   const $ = s => document.querySelector(s);
   const el = (t,c,x) => { const e=document.createElement(t); if(c) e.className=c; if(x!=null) e.textContent=x; return e; };
@@ -737,7 +736,7 @@ window.FX = (() => {
   // ---- build tiles once ----
   const tiles={};
   DATES.forEach(d=>{
-    const t=el('article','tile'); t.setAttribute('aria-label',`${d.d} ${d.n} de noviembre`+(d.ev?` · ${d.ev.full}`:''));
+    const t=el('article','tile'); t.setAttribute('aria-label',`${d.d} ${d.n} de diciembre`+(d.ev?` · ${d.ev.full}`:''));
     const crown=el('span','crown','★ FAVORITA'); crown.hidden=true;
     const head=el('div','head'); head.append(el('span','n',String(d.n)), el('span','d'+(d.d==='DOM'?' sun':''),d.d));
     let evt=null;

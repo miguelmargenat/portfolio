@@ -10,8 +10,8 @@ import { getStore } from "@netlify/blobs";
 import { createHash } from "node:crypto";
 
 const DATES = [
-  "2026-11-01", "2026-11-07", "2026-11-08", "2026-11-14", "2026-11-15",
-  "2026-11-21", "2026-11-22", "2026-11-28", "2026-11-29",
+  "2026-12-05", "2026-12-06", "2026-12-12", "2026-12-13",
+  "2026-12-19", "2026-12-20", "2026-12-26", "2026-12-27",
 ];
 const CHOICES = new Set(["yes", "maybe", "no"]);
 const MAX_VOTERS = 80;
@@ -49,11 +49,11 @@ async function migrateToNames(store, blobs) {
 }
 
 export default async (req) => {
-  // Cada mes arranca con stores nuevos (octubre quedó en "encuesta-pokemon" y
-  // "encuesta-pokemon-ideas", sin uso).
-  const store = getStore({ name: "encuesta-pokemon-nov", consistency: "strong" });
+  // Cada mes arranca con stores nuevos. Quedan guardados, sin uso: octubre
+  // ("encuesta-pokemon", "-ideas") y noviembre ("encuesta-pokemon-nov", "-nov-ideas").
+  const store = getStore({ name: "encuesta-pokemon-dic", consistency: "strong" });
 
-  const ideasStore = getStore({ name: "encuesta-pokemon-nov-ideas", consistency: "strong" });
+  const ideasStore = getStore({ name: "encuesta-pokemon-dic-ideas", consistency: "strong" });
 
   if (req.method === "GET") {
     const [{ blobs: voteBlobs }, { blobs: ideaBlobs }] = await Promise.all([store.list(), ideasStore.list()]);
